@@ -8,7 +8,7 @@ Conception d'un entrepôt de données en étoile et d'un tableau de bord décisi
 3. Visualisation & KPIs (Power BI  DAX)  Création de mesures dynamiques (`Total Avis`, `Note Moyenne`, `Taux Satisfaction`, `Taux Insatisfaction`, `Moyenne Mots`) et restitution sur 3 pages interactives.
 
 ## Modèle en Étoile (Data Warehouse)
-![Schéma en étoile](schema_etoile.png)
+![Schéma en étoile](images/page1_vue_ensemble.png)
 
 ## Aperçu du Tableau de Bord Power BI
 
