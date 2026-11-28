@@ -1,0 +1,89 @@
+-- public.dim_hotel définition
+
+-- Drop table
+
+-- DROP TABLE public.dim_hotel;
+
+CREATE TABLE public.dim_hotel (
+	id_hotel serial4 NOT NULL,
+	nom_hotel varchar(255) NOT NULL,
+	ville varchar(100) NOT NULL,
+	gouvernorat varchar(100) NOT NULL,
+	CONSTRAINT dim_hotel_gouvernorat_not_null NOT NULL gouvernorat,
+	CONSTRAINT dim_hotel_id_hotel_not_null NOT NULL id_hotel,
+	CONSTRAINT dim_hotel_nom_hotel_not_null NOT NULL nom_hotel,
+	CONSTRAINT dim_hotel_nom_hotel_ville_gouvernorat_key UNIQUE (nom_hotel, ville, gouvernorat),
+	CONSTRAINT dim_hotel_pkey PRIMARY KEY (id_hotel),
+	CONSTRAINT dim_hotel_ville_not_null NOT NULL ville
+);
+
+
+-- public.dim_sentiment définition
+
+-- Drop table
+
+-- DROP TABLE public.dim_sentiment;
+
+CREATE TABLE public.dim_sentiment (
+	id_sentiment serial4 NOT NULL,
+	categorie_sentiment varchar(50) NOT NULL,
+	CONSTRAINT dim_sentiment_categorie_sentiment_key UNIQUE (categorie_sentiment),
+	CONSTRAINT dim_sentiment_categorie_sentiment_not_null NOT NULL categorie_sentiment,
+	CONSTRAINT dim_sentiment_id_sentiment_not_null NOT NULL id_sentiment,
+	CONSTRAINT dim_sentiment_pkey PRIMARY KEY (id_sentiment)
+);
+
+
+-- public.dim_temps définition
+
+-- Drop table
+
+-- DROP TABLE public.dim_temps;
+
+CREATE TABLE public.dim_temps (
+	id_temps serial4 NOT NULL,
+	date_mois date NOT NULL,
+	annee int4 NOT NULL,
+	mois int4 NOT NULL,
+	nom_mois varchar(20) NOT NULL,
+	trimestre varchar(5) NOT NULL,
+	CONSTRAINT dim_temps_annee_not_null NOT NULL annee,
+	CONSTRAINT dim_temps_date_mois_key UNIQUE (date_mois),
+	CONSTRAINT dim_temps_date_mois_not_null NOT NULL date_mois,
+	CONSTRAINT dim_temps_id_temps_not_null NOT NULL id_temps,
+	CONSTRAINT dim_temps_mois_not_null NOT NULL mois,
+	CONSTRAINT dim_temps_nom_mois_not_null NOT NULL nom_mois,
+	CONSTRAINT dim_temps_pkey PRIMARY KEY (id_temps),
+	CONSTRAINT dim_temps_trimestre_not_null NOT NULL trimestre
+);
+
+
+-- public.fact_avis définition
+
+-- Drop table
+
+-- DROP TABLE public.fact_avis;
+
+CREATE TABLE public.fact_avis (
+	id_avis serial4 NOT NULL,
+	id_temps int4 NOT NULL,
+	id_hotel int4 NOT NULL,
+	id_sentiment int4 NOT NULL,
+	note numeric(2, 1) NOT NULL,
+	nb_mots int4 NOT NULL,
+	nombre_avis int4 NOT NULL,
+	CONSTRAINT fact_avis_id_avis_not_null NOT NULL id_avis,
+	CONSTRAINT fact_avis_id_hotel_not_null NOT NULL id_hotel,
+	CONSTRAINT fact_avis_id_sentiment_not_null NOT NULL id_sentiment,
+	CONSTRAINT fact_avis_id_temps_not_null NOT NULL id_temps,
+	CONSTRAINT fact_avis_nb_mots_not_null NOT NULL nb_mots,
+	CONSTRAINT fact_avis_nombre_avis_not_null NOT NULL nombre_avis,
+	CONSTRAINT fact_avis_note_not_null NOT NULL note,
+	CONSTRAINT fact_avis_pkey PRIMARY KEY (id_avis),
+	CONSTRAINT fact_avis_id_hotel_fkey FOREIGN KEY (id_hotel) REFERENCES public.dim_hotel(id_hotel),
+	CONSTRAINT fact_avis_id_sentiment_fkey FOREIGN KEY (id_sentiment) REFERENCES public.dim_sentiment(id_sentiment),
+	CONSTRAINT fact_avis_id_temps_fkey FOREIGN KEY (id_temps) REFERENCES public.dim_temps(id_temps)
+);
+CREATE INDEX idx_fact_hotel ON public.fact_avis USING btree (id_hotel);
+CREATE INDEX idx_fact_sentiment ON public.fact_avis USING btree (id_sentiment);
+CREATE INDEX idx_fact_temps ON public.fact_avis USING btree (id_temps);
