@@ -8,18 +8,18 @@ Conception d'un entrepôt de données en étoile et d'un tableau de bord décisi
 3. Visualisation & KPIs (Power BI  DAX)  Création de mesures dynamiques (`Total Avis`, `Note Moyenne`, `Taux Satisfaction`, `Taux Insatisfaction`, `Moyenne Mots`) et restitution sur 3 pages interactives.
 
 ## Modèle en Étoile (Data Warehouse)
-![Schéma en étoile](images/page1_vue_ensemble.png)
+![Schéma en étoile](images/schema_etoile.png)
 
 ## Aperçu du Tableau de Bord Power BI
 
 ### 1. Vue d'ensemble (KPIs & Évolution temporelle)
-![Vue d'ensemble](imagespage1_vue_ensemble.png)
+![Vue d'ensemble](images/page1_vue_ensemble.png)
 
 ### 2. Analyse géographique (Gouvernorats & Top 10 Villes)
-![Analyse géographique](imagespage2_geographie.png)
+![Analyse géographique](images/page2_geographie.png)
 
 ### 3. Benchmarking des Hôtels
-![Benchmarking Hôtels](imagespage3_hotels.png)
+![Benchmarking Hôtels](images/page3_hotels.png)
 
 ## Structure du Dépôt
  `scripts`  Script Python de nettoyage et DDL SQL (`schema_dw.sql`) du Data Warehouse PostgreSQL.
